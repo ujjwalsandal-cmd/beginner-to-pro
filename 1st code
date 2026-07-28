@@ -1,0 +1,13 @@
+</>python
+product name=nevia
+print(product name)
+selling price=34rs
+print(selling price)
+cost price=16rs
+print(cost price)
+profit=selling price-cost price
+print(profit)
+if profit>0
+print("profitable product")
+else
+print("loss making product")
