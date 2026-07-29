@@ -1,0 +1,65 @@
+</>python
+print("-------------------------------------------------------------------------")
+print("--------------------------------------------------------------------------")
+print()
+print("warehouse report")
+product=["Laptop","Mouse","Keyboard","Monitor","Printer","Webcam","Headphones","USB Drive"]
+stock=[25,120,75,15,8,60,30,200]
+minimum_stock=[20,100,80,20,10,50,25,150]
+price=[60000,700,1800,15000,12000,2500,3500,600]
+def operations(product,stock,minimum_stock,price):
+    print("product:",product)
+    print()
+    print("stock:",stock)
+    print()
+    print("minimum stock:",minimum_stock)
+    print()
+    print("price:",price)
+    inventory_value=stock*price
+    print("inventory value:",inventory_value)
+    if stock > minimum_stock:
+        status="excess stock"
+    elif stock == minimum_stock:
+        status="stock ok"
+    else:
+        status="needs restocking"
+    return inventory_value,status
+total_product=0
+needs_restocking=0
+stock_ok=0
+excess_stock=0
+total_inventory_value=0
+highest_inventory_value = stock[0] * price[0]
+highest_product = product[0]
+lowest_inventory_value = stock[0] * price[0]
+lowest_product = product[0]
+for i in range(len(product)):
+    inventory_value,status=operations(product[i],stock[i],minimum_stock[i],price[i])
+    total_product=total_product+1
+    total_inventory_value=total_inventory_value+inventory_value
+    if inventory_value > highest_inventory_value:
+        highest_inventory_value=inventory_value
+        highest_product=product[i]
+    if inventory_value < lowest_inventory_value:
+        lowest_inventory_value=inventory_value
+        lowest_product=product[i]
+    if status == "excess stock":
+        excess_stock=excess_stock+1
+    elif status == "stock ok":
+        stock_ok=stock_ok+1
+    else:
+        needs_restocking=needs_restocking+1
+print("excess stock",excess_stock)
+print()
+print("stock ok",stock_ok)
+print()
+print("needs restocking",needs_restocking)
+print()
+print("total inventory value",total_inventory_value)
+print()
+print("highest inventory value:",highest_inventory_value)
+print()
+print("lowest inventory value",lowest_inventory_value)
+print("--------------------------------------------------------------")
+print("--------------------------------------------------------------")
+
